@@ -7,325 +7,77 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --sat: #FDF0E8;
-    --sat-accent: #C2541A;
-    --sat-dark: #7A2E0A;
-    --tue: #F5F0E8;
-    --tue-accent: #8B6914;
-    --tue-dark: #4A3608;
-    --thu: #EEF0E8;
-    --thu-accent: #4A6741;
-    --thu-dark: #1E3A1A;
-    --bg: #FAF7F2;
-    --surface: #FFFFFF;
-    --border: #E2D9CC;
-    --text: #1C1610;
-    --muted: #7A6E62;
-    --radius: 10px;
+    --tue: #FDF0E8; --tue-accent: #C2541A; --tue-dark: #7A2E0A;
+    --thu: #F5F0E8; --thu-accent: #8B6914; --thu-dark: #4A3608;
+    --sat: #EEF0E8; --sat-accent: #4A6741; --sat-dark: #1E3A1A;
+    --bg: #FAF7F2; --surface: #FFFFFF; --border: #E2D9CC;
+    --text: #1C1610; --muted: #7A6E62; --radius: 10px;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 40px 24px 80px;
-  }
-
-  header {
-    max-width: 1100px;
-    margin: 0 auto 40px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 24px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .title-block h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 42px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    line-height: 1.0;
-    color: var(--sat-dark);
-  }
-
-  .title-block h1 em {
-    font-style: italic;
-    color: var(--sat-accent);
-  }
-
-  .title-block p {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 6px;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .issue-badge {
-    display: inline-block;
-    background: var(--sat-accent);
-    color: white;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 20px;
-    letter-spacing: 0.06em;
-    margin-top: 8px;
-  }
-
-  .header-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 40px 24px 80px; }
+  header { max-width: 1100px; margin: 0 auto 40px; border-bottom: 1px solid var(--border); padding-bottom: 24px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .title-block h1 { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.0; color: var(--tue-dark); }
+  .title-block h1 em { font-style: italic; color: var(--tue-accent); }
+  .title-block p { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
+  .issue-badge { display: inline-block; background: var(--tue-accent); color: white; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.06em; margin-top: 8px; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   button { font-family: 'DM Sans', sans-serif; cursor: pointer; }
-
-  .btn {
-    padding: 8px 16px;
-    border-radius: var(--radius);
-    font-size: 13px;
-    font-weight: 500;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    transition: all 0.15s;
-  }
-
+  .btn { padding: 8px 16px; border-radius: var(--radius); font-size: 13px; font-weight: 500; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: all 0.15s; }
   .btn:hover { background: #f0e8dc; }
-
-  .btn-primary {
-    background: var(--sat-dark);
-    color: white;
-    border-color: var(--sat-dark);
-  }
-
+  .btn-primary { background: var(--tue-dark); color: white; border-color: var(--tue-dark); }
   .btn-primary:hover { background: #5c2008; }
-
-  .legend {
-    display: flex;
-    gap: 20px;
-    max-width: 1100px;
-    margin: 0 auto 20px;
-    flex-wrap: wrap;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-  }
-
-  .legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  .col-headers {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    max-width: 1100px;
-    margin: 0 auto 10px;
-    gap: 8px;
-  }
-
-  .col-head {
-    text-align: center;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 10px;
-    border-radius: var(--radius);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 15px;
-    letter-spacing: 0.02em;
-  }
-
-  .col-head.sat { background: var(--sat); color: var(--sat-dark); }
+  .btn-green { background: #4A6741; color: white; border-color: #4A6741; }
+  .btn-green:hover { background: #3a5233; }
+  #saved-msg { font-size: 12px; color: var(--sat-accent); opacity: 0; transition: opacity 0.3s; }
+  .legend { display: flex; gap: 20px; max-width: 1100px; margin: 0 auto 20px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .col-headers { display: grid; grid-template-columns: 1fr 1fr 1fr; max-width: 1100px; margin: 0 auto 10px; gap: 8px; }
+  .col-head { text-align: center; font-weight: 500; padding: 10px; border-radius: var(--radius); font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.02em; }
   .col-head.tue { background: var(--tue); color: var(--tue-dark); }
   .col-head.thu { background: var(--thu); color: var(--thu-dark); }
-
+  .col-head.sat { background: var(--sat); color: var(--sat-dark); }
   .cal { max-width: 1100px; margin: 0 auto; }
-
-  .week-block {
-    margin-bottom: 16px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    overflow: hidden;
-  }
-
-  .week-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 16px;
-    background: #F5EFE6;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .week-label {
-    font-size: 12px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-
+  .week-block { margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .week-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: #F5EFE6; border-bottom: 1px solid var(--border); }
+  .week-label { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
   .week-dates { font-size: 12px; color: var(--muted); }
-
-  .week-remove {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1;
-    padding: 0 4px;
-    opacity: 0.4;
-    transition: opacity 0.15s;
-  }
-
+  .week-remove { background: none; border: none; color: var(--muted); font-size: 18px; line-height: 1; padding: 0 4px; opacity: 0.4; transition: opacity 0.15s; }
   .week-remove:hover { opacity: 1; color: #c0392b; }
-
-  .cells {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-
-  .cell {
-    padding: 14px 16px;
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-height: 140px;
-  }
-
+  .cells { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .cell { padding: 14px 16px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; min-height: 140px; }
   .cell:last-child { border-right: none; }
-  .cell.sat { background: var(--sat); }
   .cell.tue { background: var(--tue); }
   .cell.thu { background: var(--thu); }
-
-  .cell-label {
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .cell.sat .cell-label { color: var(--sat-dark); }
+  .cell.sat { background: var(--sat); }
+  .cell-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; display: flex; align-items: center; gap: 6px; }
   .cell.tue .cell-label { color: var(--tue-dark); }
   .cell.thu .cell-label { color: var(--thu-dark); }
-
-  .cell-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .cell.sat .cell-dot { background: var(--sat-accent); }
+  .cell.sat .cell-label { color: var(--sat-dark); }
+  .cell-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .cell.tue .cell-dot { background: var(--tue-accent); }
   .cell.thu .cell-dot { background: var(--thu-accent); }
-
-  .cell textarea {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: var(--text);
-    resize: none;
-    outline: none;
-    width: 100%;
-    min-height: 80px;
-  }
-
+  .cell.sat .cell-dot { background: var(--sat-accent); }
+  .cell textarea { flex: 1; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13.5px; line-height: 1.6; color: var(--text); resize: none; outline: none; width: 100%; min-height: 80px; }
   .cell textarea::placeholder { color: #c0b8ae; }
-
-  .cell textarea:focus {
-    background: rgba(255,255,255,0.65);
-    border-radius: 6px;
-    padding: 6px;
-    margin: -6px;
-    width: calc(100% + 12px);
-  }
-
+  .cell textarea:focus { background: rgba(255,255,255,0.65); border-radius: 6px; padding: 6px; margin: -6px; width: calc(100% + 12px); }
   .status-row { display: flex; gap: 6px; flex-wrap: wrap; }
-
-  .status-pill {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 20px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.1s;
-    font-family: 'DM Sans', sans-serif;
-  }
-
+  .status-pill { font-size: 11px; padding: 2px 8px; border-radius: 20px; border: 1px solid transparent; cursor: pointer; font-weight: 500; transition: all 0.1s; font-family: 'DM Sans', sans-serif; }
   .status-pill.idea   { background: #F5EFE6; border-color: var(--border); color: var(--muted); }
   .status-pill.draft  { background: #FEF3C7; border-color: #D97706; color: #92400E; }
   .status-pill.ready  { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
   .status-pill.posted { background: #FDE8DC; border-color: #C2541A; color: #7A2E0A; }
   .status-pill.active { outline: 2px solid currentColor; outline-offset: 1px; }
-
-  .add-week {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    padding: 16px 0;
-  }
-
-  .btn-add {
-    border: 1.5px dashed var(--border);
-    background: none;
-    color: var(--muted);
-    padding: 10px 28px;
-    border-radius: var(--radius);
-    font-size: 13px;
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.15s;
-  }
-
+  .add-week { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; padding: 16px 0; }
+  .btn-add { border: 1.5px dashed var(--border); background: none; color: var(--muted); padding: 10px 28px; border-radius: var(--radius); font-size: 13px; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
   .btn-add:hover { border-color: #999; color: var(--text); background: var(--surface); }
-
-  footer {
-    max-width: 1100px;
-    margin: 40px auto 0;
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  #saved-msg {
-    font-size: 12px;
-    color: var(--thu-accent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
+  .sync-box { max-width: 1100px; margin: 0 auto 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; }
+  .sync-box h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .sync-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+  .sync-steps { font-size: 13px; color: var(--text); line-height: 2; }
+  .sync-steps li { margin-left: 18px; }
+  .sync-btn-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  footer { max-width: 1100px; margin: 40px auto 0; border-top: 1px solid var(--border); padding-top: 16px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 700px) {
     .cells { grid-template-columns: 1fr; }
     .cell { border-right: none; border-bottom: 1px solid var(--border); }
@@ -335,11 +87,10 @@
 </style>
 </head>
 <body>
-
 <header>
   <div class="title-block">
     <h1><em>Huizache</em></h1>
-    <p>Editorial Calendar — Saturday · Tuesday · Thursday</p>
+    <p>Editorial Calendar — Tuesday · Thursday · Saturday</p>
     <span class="issue-badge">Issue #13</span>
   </div>
   <div class="header-actions">
@@ -348,53 +99,62 @@
     <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
   </div>
 </header>
-
 <div class="legend">
-  <div class="legend-item"><div class="legend-dot" style="background:#C2541A"></div> Saturday — Tips from editors</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#8B6914"></div> Tuesday — Featured work from #13</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#4A6741"></div> Thursday — Editor/Writer profiles & new books</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#C2541A"></div> Tuesday — Editor Tips</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#8B6914"></div> Thursday — Featured Work #13</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#4A6741"></div> Saturday — Profiles & Books</div>
 </div>
-
 <div class="col-headers">
-  <div class="col-head sat">✦ Saturday — Editor Tips</div>
-  <div class="col-head tue">❧ Tuesday — Featured Work #13</div>
-  <div class="col-head thu">◈ Thursday — Profiles & Books</div>
+  <div class="col-head tue">✦ Tuesday — Editor Tips</div>
+  <div class="col-head thu">❧ Thursday — Featured Work #13</div>
+  <div class="col-head sat">◈ Saturday — Profiles & Books</div>
 </div>
-
 <div class="cal" id="cal"></div>
-
 <div class="add-week">
   <button class="btn-add" onclick="addWeek()">+ Add week</button>
 </div>
-
+<div class="sync-box">
+  <h3>📱 Use on iPhone, Mac, and share with others</h3>
+  <p>To use this calendar across all your devices, use the Export and Import buttons below.</p>
+  <ol class="sync-steps">
+    <li><strong>Click "Save & Export"</strong> — downloads a small file with all your entries.</li>
+    <li><strong>On your iPhone or another device</strong> — open this page, click "Import data", choose that file.</li>
+    <li><strong>To share</strong> — send the exported file to anyone, they click "Import data" to load it.</li>
+  </ol>
+  <div class="sync-btn-row">
+    <button class="btn btn-green" onclick="exportData()">💾 Save &amp; Export my data</button>
+    <button class="btn" onclick="importData()">📂 Import data from file</button>
+  </div>
+</div>
 <footer>
-  <span>Huizache · STR Editorial Schedule</span>
+  <span>Huizache · TTS Editorial Schedule</span>
   <span>Click any cell to edit · Changes auto-save in browser</span>
 </footer>
-
 <script>
-const WEEKS_KEY = 'huizache_weeks';
-const DATA_KEY  = 'huizache_data';
-
-const defaultWeeks = [
-  { label: 'Week 1', sat: 'May 17', tue: 'May 20', thu: 'May 22' },
-  { label: 'Week 2', sat: 'May 24', tue: 'May 27', thu: 'May 29' },
-  { label: 'Week 3', sat: 'May 31', tue: 'Jun 3',  thu: 'Jun 5'  },
-  { label: 'Week 4', sat: 'Jun 7',  tue: 'Jun 10', thu: 'Jun 12' },
-];
-
-const defaultContent = {
+const WEEKS_KEY = 'huizache_weeks_v2';
+const DATA_KEY  = 'huizache_data_v2';
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(d) { return `${MONTHS[d.getMonth()]} ${d.getDate()}`; }
+function generateWeeks(count) {
+  const start = new Date(2026, 4, 19);
+  const result = [];
+  for (let i = 0; i < count; i++) {
+    const tue = new Date(start); tue.setDate(start.getDate() + i * 7);
+    const thu = new Date(tue);   thu.setDate(tue.getDate() + 2);
+    const sat = new Date(tue);   sat.setDate(tue.getDate() + 4);
+    result.push({ label: `Week ${i + 1}`, tue: fmt(tue), thu: fmt(thu), sat: fmt(sat) });
+  }
+  return result;
+}
+let weeks = generateWeeks(Math.max(4, (() => { try { return JSON.parse(localStorage.getItem(WEEKS_KEY) || '[]').length; } catch(e) { return 4; } })()));
+let data  = JSON.parse(localStorage.getItem(DATA_KEY) || 'null') || {
   0: {
-    sat: 'Tips for writers from Huizache editors — craft, submission advice, behind the scenes.',
-    tue: 'Featured work from Issue #13 — spotlight a piece with context and excerpt.',
-    thu: 'Editor or writer profile — or highlight a new book from our community.',
-    satStatus: 'idea', tueStatus: 'idea', thuStatus: 'idea'
+    tue: 'Tips for writers from Huizache editors — craft, submission advice, behind the scenes.',
+    thu: 'Featured work from Issue #13 — spotlight a piece with context and excerpt.',
+    sat: 'Editor or writer profile — or highlight a new book from our community.',
+    tueStatus: 'idea', thuStatus: 'idea', satStatus: 'idea'
   }
 };
-
-let weeks = JSON.parse(localStorage.getItem(WEEKS_KEY) || 'null') || defaultWeeks;
-let data  = JSON.parse(localStorage.getItem(DATA_KEY)  || 'null') || defaultContent;
-
 function save() {
   localStorage.setItem(WEEKS_KEY, JSON.stringify(weeks));
   localStorage.setItem(DATA_KEY,  JSON.stringify(data));
@@ -402,106 +162,75 @@ function save() {
   msg.style.opacity = '1';
   setTimeout(() => msg.style.opacity = '0', 1500);
 }
-
-function getCell(wi, day) {
-  if (!data[wi]) data[wi] = { satStatus:'idea', tueStatus:'idea', thuStatus:'idea' };
-  return data[wi][day] || '';
-}
-
-function setCell(wi, day, val) {
-  if (!data[wi]) data[wi] = { satStatus:'idea', tueStatus:'idea', thuStatus:'idea' };
-  data[wi][day] = val;
-  save();
-}
-
-function getStatus(wi, day) {
-  if (!data[wi]) return 'idea';
-  return data[wi][day + 'Status'] || 'idea';
-}
-
-function setStatus(wi, day, status) {
-  if (!data[wi]) data[wi] = { satStatus:'idea', tueStatus:'idea', thuStatus:'idea' };
-  data[wi][day + 'Status'] = status;
-  save();
-  renderCal();
-}
-
+function getCell(wi, day) { if (!data[wi]) data[wi] = { tueStatus:'idea', thuStatus:'idea', satStatus:'idea' }; return data[wi][day] || ''; }
+function setCell(wi, day, val) { if (!data[wi]) data[wi] = { tueStatus:'idea', thuStatus:'idea', satStatus:'idea' }; data[wi][day] = val; save(); }
+function getStatus(wi, day) { if (!data[wi]) return 'idea'; return data[wi][day + 'Status'] || 'idea'; }
+function setStatus(wi, day, status) { if (!data[wi]) data[wi] = { tueStatus:'idea', thuStatus:'idea', satStatus:'idea' }; data[wi][day + 'Status'] = status; save(); renderCal(); }
 const statuses = ['idea', 'draft', 'ready', 'posted'];
 const statusLabels = { idea: 'Idea', draft: 'Draft', ready: 'Ready', posted: 'Posted' };
-
+const dayLabels = { tue: 'Editor Tips', thu: 'Featured Work #13', sat: 'Profiles & Books' };
+const dayPlaceholders = { tue: 'Tuesday editor tip…', thu: 'Thursday featured work…', sat: 'Saturday profile or book…' };
 function statusPills(wi, day) {
   const cur = getStatus(wi, day);
-  return statuses.map(s =>
-    `<button class="status-pill ${s} ${s === cur ? 'active' : ''}"
-      onclick="setStatus(${wi},'${day}','${s}')">${statusLabels[s]}</button>`
-  ).join('');
+  return statuses.map(s => `<button class="status-pill ${s} ${s === cur ? 'active' : ''}" onclick="setStatus(${wi},'${day}','${s}')">${statusLabels[s]}</button>`).join('');
 }
-
 function renderCal() {
   const cal = document.getElementById('cal');
   cal.innerHTML = weeks.map((w, i) => `
     <div class="week-block">
       <div class="week-header">
         <span class="week-label">${w.label}</span>
-        <span class="week-dates">${w.sat} &nbsp;·&nbsp; ${w.tue} &nbsp;·&nbsp; ${w.thu}</span>
+        <span class="week-dates">${w.tue} &nbsp;·&nbsp; ${w.thu} &nbsp;·&nbsp; ${w.sat}</span>
         <button class="week-remove" onclick="removeWeek(${i})" title="Remove week">×</button>
       </div>
       <div class="cells">
-        ${['sat','tue','thu'].map(day => `
+        ${['tue','thu','sat'].map(day => `
           <div class="cell ${day}">
-            <div class="cell-label">
-              <div class="cell-dot"></div>
-              ${day === 'sat' ? 'Editor Tips' : day === 'tue' ? 'Featured Work #13' : 'Profiles & Books'}
-              &nbsp;·&nbsp; ${w[day]}
-            </div>
-            <textarea
-              placeholder="${day === 'sat' ? 'Saturday tip from editors…' : day === 'tue' ? 'Featured work from Issue #13…' : 'Profile or new book…'}"
-              oninput="setCell(${i},'${day}',this.value)"
-            >${getCell(i, day)}</textarea>
+            <div class="cell-label"><div class="cell-dot"></div>${dayLabels[day]} &nbsp;·&nbsp; ${w[day]}</div>
+            <textarea placeholder="${dayPlaceholders[day]}" oninput="setCell(${i},'${day}',this.value)">${getCell(i, day)}</textarea>
             <div class="status-row">${statusPills(i, day)}</div>
-          </div>
-        `).join('')}
+          </div>`).join('')}
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
-
 function addWeek() {
   const n = weeks.length;
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const base = new Date(2026, 4, 17);
-  base.setDate(base.getDate() + n * 7);
-  const sat = new Date(base);
-  const tue = new Date(base); tue.setDate(base.getDate() + 3);
-  const thu = new Date(base); thu.setDate(base.getDate() + 5);
-  const fmt = d => `${months[d.getMonth()]} ${d.getDate()}`;
-  weeks.push({ label: `Week ${n + 1}`, sat: fmt(sat), tue: fmt(tue), thu: fmt(thu) });
-  save();
-  renderCal();
+  const start = new Date(2026, 4, 19);
+  const tue = new Date(start); tue.setDate(start.getDate() + n * 7);
+  const thu = new Date(tue);   thu.setDate(tue.getDate() + 2);
+  const sat = new Date(tue);   sat.setDate(tue.getDate() + 4);
+  weeks.push({ label: `Week ${n + 1}`, tue: fmt(tue), thu: fmt(thu), sat: fmt(sat) });
+  save(); renderCal();
 }
-
 function removeWeek(i) {
   if (weeks.length <= 1) return;
   if (!confirm(`Remove ${weeks[i].label}?`)) return;
   weeks.splice(i, 1);
   const newData = {};
-  Object.keys(data).forEach(k => {
-    const ki = parseInt(k);
-    if (ki < i) newData[ki] = data[k];
-    else if (ki > i) newData[ki - 1] = data[k];
-  });
-  data = newData;
-  save();
-  renderCal();
+  Object.keys(data).forEach(k => { const ki = parseInt(k); if (ki < i) newData[ki] = data[k]; else if (ki > i) newData[ki - 1] = data[k]; });
+  data = newData; save(); renderCal();
 }
-
-function clearAll() {
-  if (!confirm('Clear all content? This cannot be undone.')) return;
-  data = {};
-  save();
-  renderCal();
+function clearAll() { if (!confirm('Clear all content? This cannot be undone.')) return; data = {}; save(); renderCal(); }
+function exportData() {
+  const blob = new Blob([JSON.stringify({ weeks, data }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'huizache-calendar-data.json'; a.click(); URL.revokeObjectURL(a.href);
 }
-
+function importData() {
+  const input = document.createElement('input'); input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed.weeks && parsed.data) { weeks = parsed.weeks; data = parsed.data; save(); renderCal(); alert('✓ Imported!'); }
+        else alert('Wrong file format.');
+      } catch(err) { alert('Could not read file.'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
 renderCal();
 </script>
 </body>
